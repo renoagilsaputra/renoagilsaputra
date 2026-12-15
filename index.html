@@ -31,6 +31,8 @@
         --header-bg: rgba(246, 245, 241, 0.96);
         --tag-border: #c9c8c2;
         --button-text: #ffffff;
+        --tech-icon-filter: brightness(0);
+        --brand-initial: #000000;
         --content-width: 1120px;
       }
 
@@ -49,6 +51,8 @@
         --header-bg: rgba(17, 19, 21, 0.96);
         --tag-border: #454a51;
         --button-text: #111827;
+        --tech-icon-filter: brightness(0) invert(1);
+        --brand-initial: #ffffff;
       }
 
       @media (prefers-color-scheme: dark) {
@@ -67,6 +71,8 @@
           --header-bg: rgba(17, 19, 21, 0.96);
           --tag-border: #454a51;
           --button-text: #111827;
+          --tech-icon-filter: brightness(0) invert(1);
+          --brand-initial: #ffffff;
         }
       }
 
@@ -135,6 +141,11 @@
         color: var(--accent);
       }
 
+      .brand .brand-initial {
+        color: var(--brand-initial);
+        font-weight: 800;
+      }
+
       .nav-links {
         display: flex;
         align-items: center;
@@ -161,16 +172,15 @@
         flex: 0 0 44px;
         place-items: center;
         padding: 0;
-        border: 1px solid var(--border);
+        border: 0;
         border-radius: 2px;
         background: transparent;
         color: var(--text);
         cursor: pointer;
-        transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+        transition: color 180ms ease;
       }
 
       .theme-toggle:hover {
-        border-color: var(--accent);
         color: var(--accent);
       }
 
@@ -239,13 +249,49 @@
         line-height: 0.98;
       }
 
-      h1 span {
+      h1 > span {
         display: block;
+        color: var(--text);
+      }
+
+      h1 .name-typed {
+        width: fit-content;
+        max-width: 100%;
+        padding-right: 0.04em;
+        border-right: 0.06em solid currentColor;
+        clip-path: inset(0 100% 0 0);
+        animation: type-loop 5s infinite;
+      }
+
+      h1 .name-typed .name-last {
+        display: inline;
         color: var(--accent);
       }
 
-      h1 .name-first {
-        color: var(--text);
+      @keyframes type-loop {
+        0% {
+          clip-path: inset(0 100% 0 0);
+          animation-timing-function: steps(17, end);
+        }
+
+        35% {
+          clip-path: inset(0);
+          animation-timing-function: linear;
+        }
+
+        55% {
+          clip-path: inset(0);
+          animation-timing-function: steps(17, end);
+        }
+
+        85% {
+          clip-path: inset(0 100% 0 0);
+          animation-timing-function: linear;
+        }
+
+        to {
+          clip-path: inset(0 100% 0 0);
+        }
       }
 
       .role {
@@ -387,10 +433,33 @@
       }
 
       .project-card {
+        position: relative;
         min-height: 180px;
-        padding: 20px 22px 22px 0;
+        padding: 20px 110px 22px 0;
         border: 0;
         border-top: 1px solid var(--border);
+      }
+
+      .work-illustration {
+        position: absolute;
+        top: 26px;
+        right: 12px;
+        width: 82px;
+        height: 68px;
+        color: var(--accent);
+        pointer-events: none;
+      }
+
+      .work-illustration path,
+      .work-illustration rect,
+      .work-illustration circle,
+      .work-illustration line {
+        vector-effect: non-scaling-stroke;
+      }
+
+      .work-illustration .illustration-fill {
+        fill: var(--surface);
+        stroke: var(--border);
       }
 
       .project-number {
@@ -429,17 +498,53 @@
       }
 
       .tag {
+        display: inline-flex;
+        min-height: 34px;
+        align-items: center;
+        gap: 7px;
         padding: 4px 8px;
         border: 1px solid var(--tag-border);
         border-radius: 2px;
         background: transparent;
         color: var(--text-secondary);
         font-size: 0.82rem;
+        transition: border-color 160ms ease, background-color 160ms ease;
+      }
+
+      .tag:hover {
+        border-color: var(--accent);
+        background: var(--surface-raised);
+      }
+
+      .tech-icon {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        filter: var(--tech-icon-filter);
+        transition: filter 180ms ease;
+      }
+
+      .tag:hover .tech-icon {
+        filter: none;
+      }
+
+      :root[data-theme="dark"] .tag:hover .tech-icon {
+        padding: 1px;
+        border-radius: 3px;
+        background: #ffffff;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) .tag:hover .tech-icon {
+          padding: 1px;
+          border-radius: 3px;
+          background: #ffffff;
+        }
       }
 
       .contact-panel {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: space-between;
         gap: 28px;
         padding: 30px;
@@ -458,6 +563,42 @@
       .contact-panel p {
         margin-bottom: 0;
         color: var(--muted);
+      }
+
+      .contact-copy {
+        max-width: 620px;
+      }
+
+      .contact-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 24px;
+        margin-top: 20px;
+      }
+
+      .contact-method {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        gap: 11px;
+        color: var(--text-secondary);
+        font-size: 0.92rem;
+        overflow-wrap: anywhere;
+      }
+
+      .contact-method:hover {
+        color: var(--accent);
+      }
+
+      .contact-icon {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.7;
       }
 
       .site-footer {
@@ -507,7 +648,7 @@
         }
 
         .nav-links {
-          gap: 10px;
+          gap: 8px;
           font-size: 0.78rem;
         }
 
@@ -523,6 +664,14 @@
 
         .project-card {
           min-height: auto;
+          padding-right: 94px;
+        }
+
+        .work-illustration {
+          top: 24px;
+          right: 0;
+          width: 76px;
+          height: 64px;
         }
 
         .contact-panel,
@@ -534,6 +683,11 @@
         .contact-panel {
           padding: 25px;
         }
+
+        .contact-details {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -543,13 +697,19 @@
           scroll-behavior: auto !important;
           transition-duration: 0.01ms !important;
         }
+
+        h1 .name-typed {
+          border-right: 0;
+          clip-path: none;
+          animation: none;
+        }
       }
     </style>
   </head>
   <body>
     <header class="site-header">
       <nav class="nav container" aria-label="Main navigation">
-        <a class="brand" href="#top">Reno <span>Agil</span></a>
+        <a class="brand" href="#top"><span class="brand-initial">R</span><span class="brand-initial">A</span><span>S</span></a>
         <div class="nav-links">
           <a href="#about">About</a>
           <a href="#work">Work</a>
@@ -579,7 +739,7 @@
       <section class="hero container" id="top" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">Fullstack Developer · AI Integration Engineer</p>
-          <h1 id="hero-title"><span class="name-first">Reno Agil</span><span>Saputra</span></h1>
+          <h1 id="hero-title"><span class="name-typed">Reno Agil <span class="name-last">Saputra</span></span></h1>
           <p class="role">Full-stack engineering for enterprise applications and AI-powered workflows.</p>
           <p class="intro">
             My work spans web applications, AI-assisted document and speech workflows,
@@ -653,21 +813,46 @@
               <span class="project-number">01 / AI PRODUCTS</span>
               <h3>AI-enabled applications</h3>
               <p>Conversational systems, document processing, speech-to-text, and CV screening.</p>
+              <svg class="work-illustration" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+                <rect class="illustration-fill" x="7.75" y="13.75" width="56.5" height="48.5"></rect>
+                <path d="M17 25h23M17 33h34M17 41h24"></path>
+                <circle cx="70" cy="50" r="13"></circle>
+                <path d="M70 43v14m-7-7h14M75 13h12m-6-6v12"></path>
+              </svg>
             </article>
             <article class="project-card">
               <span class="project-number">02 / ENTERPRISE</span>
               <h3>Business platforms</h3>
               <p>Applications for analytics, learning and assessment, surveys, and operational workflows.</p>
+              <svg class="work-illustration" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+                <rect class="illustration-fill" x="9.75" y="12.75" width="66.5" height="49.5"></rect>
+                <path d="M10 23h66M19 18h1m6 0h1m6 0h1"></path>
+                <rect x="18.75" y="32.75" width="21.5" height="19.5"></rect>
+                <path d="M47 35h19m-19 7h19m-19 7h12"></path>
+              </svg>
             </article>
             <article class="project-card">
               <span class="project-number">03 / DATA</span>
               <h3>Data and automation</h3>
               <p>ETL, data synchronization, document extraction, and model-serving pipelines.</p>
+              <svg class="work-illustration" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+                <rect class="illustration-fill" x="8.75" y="27.75" width="19.5" height="23.5"></rect>
+                <rect class="illustration-fill" x="67.75" y="27.75" width="19.5" height="23.5"></rect>
+                <circle cx="48" cy="40" r="10"></circle>
+                <path d="M29 40h8m22 0h8M48 30V17h20m-39 39h38m-19-6v6"></path>
+                <circle cx="69" cy="17" r="3"></circle>
+              </svg>
             </article>
             <article class="project-card">
               <span class="project-number">04 / FULL-STACK</span>
               <h3>Enterprise application development</h3>
               <p>Full-stack features using C#, JavaScript, SQL Server, and Docker.</p>
+              <svg class="work-illustration" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+                <rect class="illustration-fill" x="8.75" y="13.75" width="70.5" height="50.5"></rect>
+                <path d="M9 24h70M18 18h1m6 0h1m6 0h1"></path>
+                <path d="m25 37-6 6 6 6m12-12 6 6-6 6m15-13-5 15"></path>
+                <path d="M58 34h12m-12 7h12m-12 7h8"></path>
+              </svg>
             </article>
           </div>
         </div>
@@ -684,47 +869,47 @@
             <article class="stack-card">
               <h3>Languages &amp; backend</h3>
               <div class="tags">
-                <span class="tag">Python</span>
-                <span class="tag">TypeScript</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">C# / .NET</span>
-                <span class="tag">FastAPI</span>
-                <span class="tag">NestJS</span>
-                <span class="tag">Node.js</span>
-                <span class="tag">Celery</span>
-                <span class="tag">Prisma</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">Python</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">TypeScript</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">JavaScript</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">C# / .NET</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">FastAPI</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">NestJS</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">Node.js</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.simpleicons.org/celery" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">Celery</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">Prisma</span>
               </div>
             </article>
             <article class="stack-card">
               <h3>Frontend</h3>
               <div class="tags">
-                <span class="tag">Next.js</span>
-                <span class="tag">React</span>
-                <span class="tag">Tailwind CSS</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">Next.js</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">React</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">Tailwind CSS</span>
               </div>
             </article>
             <article class="stack-card">
               <h3>AI &amp; data</h3>
               <div class="tags">
-                <span class="tag">LangChain</span>
-                <span class="tag">OpenAI</span>
-                <span class="tag">Transformers</span>
-                <span class="tag">PyTorch</span>
-                <span class="tag">Pandas</span>
-                <span class="tag">NumPy</span>
-                <span class="tag">Apache Airflow</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.simpleicons.org/langchain" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">LangChain</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@v14/icons/openai.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">OpenAI</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.simpleicons.org/huggingface" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">Transformers</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">PyTorch</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">Pandas</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">NumPy</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apacheairflow/apacheairflow-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">Apache Airflow</span>
               </div>
             </article>
             <article class="stack-card">
               <h3>Infrastructure &amp; testing</h3>
               <div class="tags">
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">Redis</span>
-                <span class="tag">SQL Server</span>
-                <span class="tag">MinIO</span>
-                <span class="tag">Docker</span>
-                <span class="tag">Docker Compose</span>
-                <span class="tag">Playwright</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">PostgreSQL</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">Redis</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">SQL Server</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.simpleicons.org/minio" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">MinIO</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">Docker</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">Docker Compose</span>
+                <span class="tag"><img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async">Playwright</span>
               </div>
             </article>
           </div>
@@ -734,10 +919,25 @@
       <section class="section" id="contact" aria-labelledby="contact-title">
         <div class="container">
           <div class="contact-panel">
-            <div>
+            <div class="contact-copy">
               <p class="eyebrow">Get in touch</p>
               <h2 id="contact-title">Let's connect</h2>
               <p>Find me on GitHub or Instagram.</p>
+              <div class="contact-details">
+                <a class="contact-method" href="mailto:renoagilsaputra87@gmail.com">
+                  <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect x="3" y="5" width="18" height="14" rx="1"></rect>
+                    <path d="m4 6 8 7 8-7"></path>
+                  </svg>
+                  <span>renoagilsaputra87@gmail.com</span>
+                </a>
+                <a class="contact-method" href="tel:+6283863447918">
+                  <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M6.5 3.5h3l1.5 4-2 1.5a15 15 0 0 0 6 6l1.5-2 4 1.5v3c0 1-1 2-2 2A15.5 15.5 0 0 1 4.5 5.5c0-1 1-2 2-2Z"></path>
+                  </svg>
+                  <span>+62 838-6344-7918</span>
+                </a>
+              </div>
             </div>
             <div class="actions">
               <a class="button button-primary" href="https://github.com/renoagilsaputra" target="_blank" rel="noopener noreferrer">
