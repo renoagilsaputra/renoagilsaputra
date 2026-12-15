@@ -4,6 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f6f5f1">
+    <script>
+      const savedTheme = localStorage.getItem("profile-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    </script>
     <meta
       name="description"
       content="Reno Agil Saputra — Fullstack Developer and AI Integration Engineer building enterprise applications, AI-enabled products, and data workflows."
@@ -21,7 +27,47 @@
         --accent: #2456c7;
         --accent-strong: #1948b4;
         --blue: #2456c7;
+        --text-secondary: #292c30;
+        --header-bg: rgba(246, 245, 241, 0.96);
+        --tag-border: #c9c8c2;
+        --button-text: #ffffff;
         --content-width: 1120px;
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #111315;
+        --surface: #1b1e21;
+        --surface-raised: #191c1f;
+        --border: #34383d;
+        --text: #f0f1f2;
+        --muted: #b6bbc2;
+        --accent: #8eafff;
+        --accent-strong: #a7beff;
+        --blue: #8eafff;
+        --text-secondary: #d3d6dc;
+        --header-bg: rgba(17, 19, 21, 0.96);
+        --tag-border: #454a51;
+        --button-text: #111827;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) {
+          color-scheme: dark;
+          --bg: #111315;
+          --surface: #1b1e21;
+          --surface-raised: #191c1f;
+          --border: #34383d;
+          --text: #f0f1f2;
+          --muted: #b6bbc2;
+          --accent: #8eafff;
+          --accent-strong: #a7beff;
+          --blue: #8eafff;
+          --text-secondary: #d3d6dc;
+          --header-bg: rgba(17, 19, 21, 0.96);
+          --tag-border: #454a51;
+          --button-text: #111827;
+        }
       }
 
       * {
@@ -39,6 +85,7 @@
         color: var(--text);
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         line-height: 1.65;
+        transition: background-color 180ms ease, color 180ms ease;
       }
 
       a {
@@ -47,6 +94,11 @@
       }
 
       a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      button:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 4px;
       }
@@ -61,7 +113,8 @@
         z-index: 10;
         top: 0;
         border-bottom: 1px solid var(--border);
-        background: rgba(246, 245, 241, 0.96);
+        background: var(--header-bg);
+        transition: background-color 180ms ease, border-color 180ms ease;
       }
 
       .nav {
@@ -99,6 +152,58 @@
       .nav-links a:hover,
       .text-link:hover {
         color: var(--accent);
+      }
+
+      .theme-toggle {
+        display: inline-grid;
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+        place-items: center;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        background: transparent;
+        color: var(--text);
+        cursor: pointer;
+        transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+      }
+
+      .theme-toggle:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .theme-toggle svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.7;
+      }
+
+      .theme-icon-sun {
+        display: none;
+      }
+
+      :root[data-theme="dark"] .theme-icon-moon {
+        display: none;
+      }
+
+      :root[data-theme="dark"] .theme-icon-sun {
+        display: block;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) .theme-icon-moon {
+          display: none;
+        }
+
+        :root:not([data-theme]) .theme-icon-sun {
+          display: block;
+        }
       }
 
       .hero {
@@ -145,7 +250,7 @@
 
       .role {
         margin-bottom: 16px;
-        color: #292c30;
+        color: var(--text-secondary);
         font-size: clamp(1.05rem, 2vw, 1.3rem);
         font-weight: 600;
       }
@@ -184,7 +289,7 @@
       .button-primary {
         border-color: var(--accent);
         background: var(--accent);
-        color: #ffffff;
+        color: var(--button-text);
       }
 
       .button-primary:hover {
@@ -325,10 +430,10 @@
 
       .tag {
         padding: 4px 8px;
-        border: 1px solid #c9c8c2;
+        border: 1px solid var(--tag-border);
         border-radius: 2px;
         background: transparent;
-        color: #292c30;
+        color: var(--text-secondary);
         font-size: 0.82rem;
       }
 
@@ -372,7 +477,7 @@
         display: inline-flex;
         min-height: 44px;
         align-items: center;
-        color: #292c30;
+        color: var(--text-secondary);
       }
 
       @media (max-width: 760px) {
@@ -450,6 +555,22 @@
           <a href="#work">Work</a>
           <a href="#stack">Stack</a>
           <a href="#contact">Contact</a>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+            title="Switch to dark theme"
+          >
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.1 15.3A8.5 8.5 0 0 1 8.7 3.9 8.6 8.6 0 1 0 20.1 15.3Z"></path>
+            </svg>
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+            </svg>
+          </button>
         </div>
       </nav>
     </header>
@@ -639,5 +760,41 @@
         </a>
       </div>
     </footer>
+    <script>
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+      const hasSavedTheme = root.dataset.theme === "light" || root.dataset.theme === "dark";
+      let followSystemTheme = !hasSavedTheme;
+
+      function applyTheme(theme, save = false) {
+        root.dataset.theme = theme;
+        themeToggle.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
+        themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+        themeToggle.title = `Switch to ${theme === "dark" ? "light" : "dark"} theme`;
+        themeColor.content = theme === "dark" ? "#111315" : "#f6f5f1";
+
+        if (save) {
+          followSystemTheme = false;
+          localStorage.setItem("profile-theme", theme);
+        }
+      }
+
+      applyTheme(root.dataset.theme || (systemTheme.matches ? "dark" : "light"));
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(nextTheme, true);
+      });
+
+      if (followSystemTheme) {
+        systemTheme.addEventListener("change", ({ matches }) => {
+          if (followSystemTheme) {
+            applyTheme(matches ? "dark" : "light");
+          }
+        });
+      }
+    </script>
   </body>
 </html>
